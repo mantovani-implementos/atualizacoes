@@ -38,7 +38,9 @@ if ((Test-Path $atual) -and (Get-Content $atual -Raw | ConvertFrom-Json).versao 
     Write-Host "  $App $versao já estava publicada para atualização automática." -ForegroundColor Yellow
     return
 }
-Get-ChildItem $pasta -Filter '*.zip' | Where-Object Name -ne $nome | Remove-Item -Force   # fica só a mais nova
+# Ficam a nova e a anterior: por alguns minutos ainda circula o versao.json anterior (cache), que aponta para o pacote dela
+$anterior = if (Test-Path $atual) { (Get-Content $atual -Raw | ConvertFrom-Json).arquivo }
+Get-ChildItem $pasta -Filter '*.zip' | Where-Object Name -notin $nome, $anterior | Remove-Item -Force
 $destino = Join-Path $pasta $nome
 Copy-Item $Zip $destino -Force
 $sha = (Get-FileHash $destino -Algorithm SHA256).Hash

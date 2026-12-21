@@ -4,7 +4,7 @@ Programas de Afonso Henrique Mantovani. Este repositório guarda só os pacotes 
 
 Para cada programa há uma pasta (`AgentSolid`, `3D-PRO`), com dois arquivos:
 
-- o `.zip` da versão mais nova;
+- o `.zip` da versão mais nova e o da anterior;
 - o `versao.json`, que diz qual é a versão, o nome do pacote e o SHA-256 dele.
 
 O `versao.json` é assinado (RSA-SHA256). O programa instalado confere a assinatura com a chave pública que leva dentro (`Atualizar.ps1`). Ele recusa um pacote que:
