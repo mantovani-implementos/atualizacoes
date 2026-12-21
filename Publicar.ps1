@@ -31,6 +31,13 @@ function Invoke-Git {
 
 if (git branch -r) { Invoke-Git pull --ff-only -q }
 New-Item -ItemType Directory -Force $pasta | Out-Null
+# Mesma versão de novo (empacotou outra vez): fica a já publicada. Trocar o zip com o mesmo nome deixaria, por até 5 min
+# de cache, o versao.json velho com o zip novo (ou o contrário) e a atualização seria recusada nos clientes.
+$atual = Join-Path $pasta 'versao.json'
+if ((Test-Path $atual) -and (Get-Content $atual -Raw | ConvertFrom-Json).versao -eq $versao) {
+    Write-Host "  $App $versao já estava publicada para atualização automática." -ForegroundColor Yellow
+    return
+}
 Get-ChildItem $pasta -Filter '*.zip' | Where-Object Name -ne $nome | Remove-Item -Force   # fica só a mais nova
 $destino = Join-Path $pasta $nome
 Copy-Item $Zip $destino -Force
