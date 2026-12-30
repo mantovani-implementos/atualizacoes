@@ -14,4 +14,4 @@ O `versao.json` é assinado (RSA-SHA256). O programa instalado confere a assinat
 - seja de uma versão igual ou mais antiga que a instalada;
 - tenha um SHA-256 diferente do publicado.
 
-Quem publica é o `Publicar.ps1`, chamado pelo `Empacotar.ps1` de cada programa. Ele precisa da chave privada em `%APPDATA%\Mantovani\chaves\atualizacoes-privada.xml`, que nunca entra aqui.
+Quem publica é o `Publicar.ps1`, chamado pelo `Empacotar.ps1` de cada programa. Ele precisa da chave privada, que nunca entra aqui.

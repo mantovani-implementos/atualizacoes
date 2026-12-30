@@ -1,0 +1,11 @@
+# Repositório público: só o Publicar.ps1, o README e os pacotes assinados entram aqui
+*
+!.gitignore
+!README.md
+!Publicar.ps1
+!AgentSolid/
+!AgentSolid/AgentSolid-*.zip
+!AgentSolid/versao.json
+!3D-PRO/
+!3D-PRO/3D-PRO-*.zip
+!3D-PRO/versao.json
