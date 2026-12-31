@@ -1,5 +1,5 @@
 ﻿# Publica uma versão nova do AgentSolid ou do 3D PRO para os computadores de fora (sem o Google Drive):
-# copia o .zip para <App>\, assina o versao.json com a chave privada e envia ao GitHub (repositório público).
+# copia o .zip (botão Atualizar) e o instalador .exe que está ao lado dele (página de vendas) para <App>\, assina o versao.json com a chave privada e envia ao GitHub (repositório público).
 # Chamado no fim do Empacotar.ps1 de cada programa. Uso manual:
 #   powershell -ExecutionPolicy Bypass -File Publicar.ps1 -App AgentSolid -Zip "...\AgentSolid-2.16.0.zip"
 # A chave privada NUNCA entra no repositório, que é público (onde está a cópia dela: GRAFOS-DOS-SISTEMAS.md, "Publicar").
@@ -23,6 +23,9 @@ $id = $App -replace ' ', '-'
 # O nome tem de ser do programa pedido: assinado com o nome trocado, um programa se instalaria por cima do outro nos clientes
 $versao = [regex]::Match($nome, "^$id-(\d+(\.\d+)+)\.zip$").Groups[1].Value
 if (-not $versao) { throw "O pacote $nome não é do $App (esperado: $id-<versão>.zip)." }
+$instalador = "$id-Instalador-$versao.exe"
+$exe = Join-Path (Split-Path $Zip) $instalador
+if (-not (Test-Path -LiteralPath $exe)) { throw "Falta o $instalador ao lado do $nome." }
 $pasta = Join-Path $PSScriptRoot $id   # caminho inteiro: o .NET não segue o Set-Location
 
 # git escreve o progresso no stderr: com 'Stop' (e saída redirecionada) o PowerShell 5.1 abortaria
@@ -38,7 +41,7 @@ New-Item -ItemType Directory -Force $pasta | Out-Null
 # de cache, o versao.json velho com o zip novo (ou o contrário) e a atualização seria recusada nos clientes.
 # Vale a versão do último commit, não a do arquivo solto: publicação interrompida antes do commit é refeita
 $atual = if (git ls-tree --name-only HEAD "$id/versao.json") { (git show "HEAD:$id/versao.json") -join "`n" | ConvertFrom-Json }
-if ($atual -and $atual.versao -eq $versao) {
+if ($atual -and $atual.versao -eq $versao -and $atual.instalador) {
     Invoke-Git push -q -u origin main   # o envio pode ter falhado da outra vez (sem internet); em dia, não faz nada
     Write-Host "  $App $versao já estava publicada para atualização automática." -ForegroundColor Yellow
     return
@@ -46,20 +49,21 @@ if ($atual -and $atual.versao -eq $versao) {
 if ($atual -and [version]$versao -lt [version]$atual.versao) { throw "$App $versao é mais antiga que a publicada ($($atual.versao))." }
 $destino = Join-Path $pasta $nome
 Copy-Item -LiteralPath $Zip $destino -Force
+Copy-Item -LiteralPath $exe $pasta -Force
 $sha = (Get-FileHash $destino -Algorithm SHA256).Hash
 # Ficam a nova e a anterior: por alguns minutos ainda circula o versao.json anterior (cache), que aponta para o pacote dela
-Get-ChildItem $pasta -Filter '*.zip' | Where-Object Name -notin $nome, $atual.arquivo | Remove-Item -Force
+Get-ChildItem $pasta -File | Where-Object Name -notin $nome, $instalador, 'versao.json', $atual.arquivo, $atual.instalador | Remove-Item -Force
 
 $rsa = New-Object Security.Cryptography.RSACryptoServiceProvider
 try {
     $rsa.FromXmlString([IO.File]::ReadAllText($chave))
     $assinatura = [Convert]::ToBase64String($rsa.SignData([Text.Encoding]::UTF8.GetBytes("$App|$versao|$nome|$sha"), 'SHA256'))
 } finally { $rsa.Dispose() }
-$json = [ordered]@{ app = $App; versao = $versao; arquivo = $nome; sha256 = $sha; data = (Get-Date -Format 'yyyy-MM-dd'); assinatura = $assinatura } | ConvertTo-Json
+$json = [ordered]@{ app = $App; versao = $versao; arquivo = $nome; instalador = $instalador; sha256 = $sha; data = (Get-Date -Format 'yyyy-MM-dd'); assinatura = $assinatura } | ConvertTo-Json
 [IO.File]::WriteAllText((Join-Path $pasta 'versao.json'), $json, (New-Object Text.UTF8Encoding $false))
 
 # Um por um, nunca "add -A": arquivo esquecido nesta pasta iria para a internet
-Invoke-Git add "$id/$nome" "$id/versao.json"
+Invoke-Git add "$id/$nome" "$id/$instalador" "$id/versao.json"
 Invoke-Git commit -q -m "$App $versao" $id   # leva junto a saída dos pacotes velhos desta pasta
 Invoke-Git push -q -u origin main
 Write-Host "Publicado para atualização automática: $App $versao" -ForegroundColor Green
