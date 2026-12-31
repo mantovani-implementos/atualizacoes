@@ -5,7 +5,9 @@
 !Publicar.ps1
 !AgentSolid/
 !AgentSolid/AgentSolid-*.zip
+!AgentSolid/AgentSolid-Instalador-*.exe
 !AgentSolid/versao.json
 !3D-PRO/
 !3D-PRO/3D-PRO-*.zip
+!3D-PRO/3D-PRO-Instalador-*.exe
 !3D-PRO/versao.json
