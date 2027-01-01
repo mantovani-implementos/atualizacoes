@@ -1,9 +1,9 @@
 {
     "app":  "AgentSolid",
-    "versao":  "2.19.8",
-    "arquivo":  "AgentSolid-2.19.8.zip",
-    "instalador":  "AgentSolid-Instalador-2.19.8.exe",
-    "sha256":  "6DB66C6458BED3A84C1072B7548F3849A0BCADD7A5450DC804027F1BE344E2A6",
-    "data":  "2026-12-31",
-    "assinatura":  "vA39Fzy2JpqDt5aBEYH0zbFdHYRsJW7z08FI+ZrW/37KMLSUqJFJ6bHIw8cA6SQRUWeLCodTvyZFv5RQLVjmXk0g+zNK6yRbtbAyI83FvXeEFO27JwTU8XeDWT5evLyrj12QpwlBhhufgFTztyLUz2rQiJOgiY0pbMKuHsGwTL5WI7rnSmJKLl5Jum7KZwjCfiQpiA6HllhL1iz1q1S59AZBSKov0q2q3G7rjgkbX0cGI8MCmBR4HN9xQIB4CVSYsQE3XhZ1s50Dp6w/BOQ8Zr1md34g0a70sKxn84DtTexbnLgm2DGxDsRJhBvF4Mo1lr6qg/glez1DEJqZt8CwXD+tvfoPgLI6czxKlqvBA2vUyiEdfJOVZfMp0mOqDudD7Vu6oga+yvgSfZI9qIvr8qKBZS1U589fNWrsvmzbl/JA9kdLQX43+pt2wOAeiaScwH80wO4D5VODtPBIp+LQXiDIMfM0h5a+VY6HQlt1YWMof3nZEV4b926FM4GQU8QN"
+    "versao":  "2.20.0",
+    "arquivo":  "AgentSolid-2.20.0.zip",
+    "instalador":  "AgentSolid-Instalador-2.20.0.exe",
+    "sha256":  "41CB8EA0FEADC87800C2C8592E0657061C849425000AA4E3CD0AEC3B3E5535CD",
+    "data":  "2027-01-01",
+    "assinatura":  "pg5/rR4weOT0G0vJ05TJOqZwzVVrMiGq8G8+GoojfRPwuh1HZ/nThgCPEci7t/Dro0m270UXM1U20ypIaJN8CSzqh56urqlQe7TxbQBQ5U8R9cmXdQdKDphV+DJrgZK5AEPPNI3oStVYvaLHWP+8r59nwiniwdTZ5muwoQhZDeM7Q6/RC+vjacIXV2bU+MicOBrSajXpE+iKnB5jbIjG8FwZB+COA5n1mdJP+O9POHXRWsLa1y22nTtcU5nFZVUd2cfdpz/ChZsfb3C4WvO/rAGRHMQF7gbOGlkHNHYnuqpkcbl5cOINsAJ+SlUtQA/oWipsDRtRZlIMuIN+s7pc7Pt+Vu5vVjC8xumg8yIFvcgYELPs8yS9NJ6gdOofDUtocoVC6kSe+v7tSd9uEAJkgABXXTR5ooTyzKGY1FGMwW8Fw0C/OnBdSujtJq9oySj4F7crET21SvC8cASrq4oU9IKA9yq4+0ZQ2gcbZ78+zPw7e6vfprFL7MMDUyE8d/eG"
 }
