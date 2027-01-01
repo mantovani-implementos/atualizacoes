@@ -1,9 +1,9 @@
 {
     "app":  "AgentSolid",
-    "versao":  "2.20.1",
-    "arquivo":  "AgentSolid-2.20.1.zip",
-    "instalador":  "AgentSolid-Instalador-2.20.1.exe",
-    "sha256":  "D631C66F4CF7D6810C00955ABE7AD0A003857313AF9630FFC047613F9EEB6837",
+    "versao":  "2.21.0",
+    "arquivo":  "AgentSolid-2.21.0.zip",
+    "instalador":  "AgentSolid-Instalador-2.21.0.exe",
+    "sha256":  "39529B32F155573992457BCE9CEB3C380B6D4C107004F2FB96003765FBF2C3B0",
     "data":  "2027-01-01",
-    "assinatura":  "PFH/8njZ0KmxqQ5qLhnbFm6yD1DIOItGEdJp9HCSSxCxJB1JhvYJnpg/lAS3Yc5ArfdsYkJABfo9jhte0rCqWnOle1v59WggVZNeBcCzFy0s8kCb+xWF/EHhAs6xGX7bUHJg1Pw5zQmEiXMdjPxo77GcGjHriwmgt8+1C26SBTp3maSU6BgR6hQHTIJvIPA8m69GGEc/YS/5CRwXSMgk0Z7y/Q8tGyxmzHFgp4o1FVqwhwaGckTNIc2ToTAUa/H5n31xQarbdQpvqpxYnQ74hjf03k1HCF2s6TiCl5jysBA+h+MsPkewCbbN53wdZsX4iMRTrvvp14MehSmYQM1PkXcvgDjj8bloOOObiC00RHqOhvkHRRtPJtkbZBRHAO9w3BUCqJ3aycK9MchQwv9wUajgHM4SEYW73eJeFCVlzRmDOAbMYMZvW4OIGFV5oywf0rSU0rBCR6PwIj7n6ovPYEvpjAm4rdQ1ICMe/OfyYCqMV9VcMxcDlFlx8cT/f20r"
+    "assinatura":  "GJ5/3CRkDGM2H9rWoOlw95MF1LU5l8BgOYajVvlRDZHQRhei2pwHWQc9BdL8eLRQewNTnUPKawK3l2c41RtfbT6T3U3IS1xZhUSGJsKtisM0iWTjrcgRo3/PNQ56rzY5bdAGacrsTXvqPbe3xP8R8/6ANSd257tk2VIyQf5GcKNXLmGUxJxbJ/qTknW0t0KrSLkg7yLNJo6f1F4OTv+dsAzlQKLoRJeDLozKxkGY4oTTlTJbidahGmZIfNv+R+WPBdWSYl3dNdvNmjaPDymzoi/miBDBRKnYWuS6RkV40dhAZOf0Sv/N6vZqlhkvtKTfvtT3VUEYXf8T5jLmNlEK0cyqdt6TgNzQGMw/cvx9pPJMUWmWttw0WSKhMo+cen33ZqL17FvJvPBG5vjOz6stj6+WlRfaKsf32JAWckJSNbOz//aR+n1ftX6IrD3gu+uDwtSxDCM5wbvmdkRkHQFXR2mIKePHECmjzwV+Xs1ebfDvE49rbJJsgpJgTVen32j2"
 }
